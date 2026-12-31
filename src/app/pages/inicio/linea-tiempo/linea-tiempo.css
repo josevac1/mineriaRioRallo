@@ -1,0 +1,497 @@
+
+:host {
+  display: block;
+}
+
+/* ==========================================
+   SECCIÓN PRINCIPAL
+========================================== */
+
+.timeline-section {
+  background: #00344b;
+  color: #ffffff;
+  padding: 110px 7%;
+  overflow: hidden;
+}
+
+.timeline-container {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.timeline-heading {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 115px;
+}
+
+.section-label {
+  display: block;
+  color: #dfb13f;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: 25px;
+}
+
+.timeline-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 24px;
+}
+
+.timeline-heading h2 span {
+  color: #dfb13f;
+}
+
+.timeline-heading p {
+  color: #c4d5dc;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   ESTRUCTURA HORIZONTAL
+========================================== */
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+
+  position: relative;
+  padding-top: 12px;
+}
+
+/* ==========================================
+   LÍNEA DE PUNTITOS
+========================================== */
+
+.timeline-track {
+  position: absolute;
+
+  left: 10%;
+  right: 10%;
+
+  /* Centro exacto de los círculos */
+  top: 23.5px;
+
+  height: 4px;
+
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Puntos de fondo */
+
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: radial-gradient(
+    circle,
+    rgba(223, 177, 63, 0.8) 1.3px,
+    transparent 1.8px
+  );
+
+  background-size: 14px 4px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* ==========================================
+   LUZ ANIMADA
+========================================== */
+
+.timeline-runner {
+  position: absolute;
+
+  left: 0;
+  top: 50%;
+
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+  background: #fff6d2;
+
+  transform: translate(-50%, -50%);
+
+  box-shadow:
+    0 0 5px #ffffff,
+    0 0 12px #dfb13f,
+    0 0 24px rgba(223, 177, 63, 0.9);
+
+  z-index: 3;
+
+  animation: runner-horizontal 14s linear infinite;
+}
+
+/* ==========================================
+   ESTELA DE PUNTITOS
+========================================== */
+
+.timeline-runner::before {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  right: 100%;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+  background: #ffdb72;
+
+  transform: translateY(-50%);
+
+  box-shadow:
+    -10px 0 3px rgba(255, 219, 114, 0.9),
+    -20px 0 3px rgba(255, 219, 114, 0.7),
+    -30px 0 3px rgba(255, 219, 114, 0.5),
+    -40px 0 3px rgba(255, 219, 114, 0.3),
+    -50px 0 3px rgba(255, 219, 114, 0.12);
+}
+
+/* ==========================================
+   RECORRIDO HORIZONTAL
+========================================== */
+
+@keyframes runner-horizontal {
+
+  0% {
+    left: 0%;
+    opacity: 1;
+  }
+
+  85.714% {
+    left: 100%;
+    opacity: 1;
+  }
+
+  94% {
+    left: 100%;
+    opacity: 0;
+  }
+
+  100% {
+    left: 0%;
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   ACONTECIMIENTOS
+========================================== */
+
+.timeline-item {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  min-width: 0;
+}
+
+/* ==========================================
+   CÍRCULOS
+========================================== */
+
+.timeline-node {
+  width: 23px;
+  height: 23px;
+
+  flex-shrink: 0;
+
+  border: 2px solid #dfb13f;
+  border-radius: 50%;
+
+  background: #00344b;
+
+  display: grid;
+  place-items: center;
+
+  animation: node-pass 14s linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.timeline-node::after {
+  content: "";
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: #dfb13f;
+}
+
+/* ==========================================
+   ILUMINACIÓN SINCRONIZADA
+========================================== */
+
+@keyframes node-pass {
+
+  0%, 4% {
+    transform: scale(1.2);
+
+    box-shadow:
+      0 0 8px #dfb13f,
+      0 0 18px #dfb13f,
+      0 0 27px rgba(223, 177, 63, 0.75);
+  }
+
+  12%, 100% {
+    transform: scale(1);
+    box-shadow: none;
+  }
+}
+
+/* ==========================================
+   TEXTOS
+========================================== */
+
+.timeline-content {
+  margin-top: 25px;
+}
+
+.timeline-year {
+  display: block;
+
+  color: #dfb13f;
+  font-size: 1.5rem;
+  font-weight: 700;
+
+  margin-bottom: 16px;
+}
+
+.timeline-content h3 {
+  font-size: 1.05rem;
+  margin: 0 0 17px;
+  color: #ffffff;
+}
+
+.timeline-content p {
+  color: #c4d5dc;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+  .timeline-section {
+    padding: 75px 7%;
+  }
+
+  .timeline-heading {
+    margin-bottom: 65px;
+  }
+
+  .timeline-heading h2 {
+    font-size: 2.3rem;
+  }
+
+  .timeline-heading p {
+    font-size: 0.95rem;
+  }
+
+  /* Cinco filas de igual altura */
+
+  .timeline-grid {
+    display: grid;
+
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, 170px);
+
+    padding: 0;
+    gap: 0;
+  }
+
+  /* ========================================
+     LÍNEA VERTICAL
+  ======================================== */
+
+  .timeline-track {
+    left: 11.5px;
+    right: auto;
+
+    top: 11.5px;
+    bottom: 158.5px;
+
+    width: 4px;
+    height: auto;
+  }
+
+  .timeline-track::before {
+    background-size: 4px 14px;
+    background-repeat: repeat-y;
+    background-position: center top;
+  }
+
+  /* ========================================
+     LUZ VERTICAL
+  ======================================== */
+
+  .timeline-runner {
+    left: 50%;
+    top: 0;
+
+    animation: runner-vertical 14s linear infinite;
+  }
+
+  /* Estela hacia arriba */
+
+  .timeline-runner::before {
+    top: auto;
+    bottom: 100%;
+
+    left: 50%;
+    right: auto;
+
+    width: 4px;
+    height: 4px;
+
+    transform: translateX(-50%);
+
+    box-shadow:
+      0 -10px 3px rgba(255, 219, 114, 0.9),
+      0 -20px 3px rgba(255, 219, 114, 0.7),
+      0 -30px 3px rgba(255, 219, 114, 0.5),
+      0 -40px 3px rgba(255, 219, 114, 0.3),
+      0 -50px 3px rgba(255, 219, 114, 0.12);
+  }
+
+  /* ========================================
+     RECORRIDO VERTICAL
+  ======================================== */
+
+  @keyframes runner-vertical {
+
+    0% {
+      top: 0%;
+      opacity: 1;
+    }
+
+    85.714% {
+      top: 100%;
+      opacity: 1;
+    }
+
+    94% {
+      top: 100%;
+      opacity: 0;
+    }
+
+    100% {
+      top: 0%;
+      opacity: 0;
+    }
+  }
+
+  /* ========================================
+     ELEMENTOS VERTICALES
+  ======================================== */
+
+  .timeline-item {
+    display: grid;
+
+    grid-template-columns: 23px minmax(0, 1fr);
+    gap: 20px;
+
+    align-items: start;
+    text-align: left;
+
+    height: 170px;
+  }
+
+  .timeline-node {
+    width: 23px;
+    height: 23px;
+
+    margin: 0;
+  }
+
+  .timeline-content {
+    margin-top: 0;
+  }
+
+  .timeline-year {
+    font-size: 1.45rem;
+    margin-bottom: 16px;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.05rem;
+  }
+
+  .timeline-content p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .timeline-runner,
+  .timeline-node {
+    animation: none;
+  }
+
+  .timeline-runner {
+    display: none;
+  }
+
+  .timeline-node {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* =========================================
+   ANIMACIÓN LIMPIA
+========================================= */
+
+/* Mantener los puntitos del recorrido */
+
+.timeline-track::before {
+  display: block !important;
+  opacity: 0.35;
+}
+
+/* Quitar únicamente los puntitos de la estela */
+
+.timeline-runner::before {
+  display: none !important;
+}
+
+/* Mantener el punto central luminoso */
+
+.timeline-runner {
+  display: block;
+  background: #fff6d2;
+
+  box-shadow:
+    0 0 5px #ffffff,
+    0 0 12px #dfb13f,
+    0 0 24px rgba(223, 177, 63, 0.9);
+}

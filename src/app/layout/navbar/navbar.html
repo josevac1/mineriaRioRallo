@@ -1,0 +1,55 @@
+<header class="site-header">
+
+  <!-- LOGO -->
+  <a class="brand" href="/" aria-label="Río Rayo Evolution, inicio">
+    <img
+      src="/images/logooscuro.svg"
+      alt="Río Rayo Evolution"
+    />
+  </a>
+
+  <!-- BOTÓN SOLO PARA CELULARES -->
+  <button
+    class="menu-toggle"
+    type="button"
+    (click)="alternarMenu()"
+    [attr.aria-expanded]="menuAbierto"
+    aria-controls="menu-principal"
+    [attr.aria-label]="menuAbierto ? 'Cerrar menú' : 'Abrir menú'"
+  >
+    <span [class.active]="menuAbierto"></span>
+    <span [class.active]="menuAbierto"></span>
+    <span [class.active]="menuAbierto"></span>
+  </button>
+
+  <!-- NAVEGACIÓN -->
+  <nav
+    id="menu-principal"
+    [class.menu-open]="menuAbierto"
+    aria-label="Navegación principal"
+  >
+
+<a
+  routerLink="/"
+  routerLinkActive="active"
+  [routerLinkActiveOptions]="{ exact: true }"
+  (click)="cerrarMenu()"
+>
+  Inicio
+</a>
+    <a
+      routerLink="/quienes-somos"
+      routerLinkActive="active"
+      (click)="cerrarMenu()"
+    >
+      Quiénes somos
+    </a>
+
+    <span>Sostenibilidad</span>
+    <span>Comunidad</span>
+    <span>Noticias y logros</span>
+    <span>Contacto</span>
+  </nav>
+
+
+</header>

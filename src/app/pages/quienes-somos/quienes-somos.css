@@ -1,0 +1,546 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.about-page {
+  background: #ffffff;
+  color: #003049;
+  overflow: hidden;
+}
+
+/* =================================
+   PRESENTACIÓN
+================================= */
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 610px;
+  background: #003049;
+  color: #ffffff;
+}
+
+.about-hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px 10%;
+}
+
+.section-label {
+  display: block;
+  color: #dfb03f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: 25px;
+}
+
+.about-hero h1 {
+  max-width: 650px;
+  font-family: Georgia, serif;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0 0 30px;
+}
+
+.about-hero h1 span,
+.section-heading h2 span,
+.people-content h2 span,
+.about-closing h2 span {
+  color: #dfb03f;
+}
+
+.about-intro {
+  max-width: 530px;
+  color: #d2e0e5;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.about-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.about-values span {
+  border: 1px solid rgba(223, 176, 63, 0.65);
+  padding: 10px 15px;
+  color: #dfb03f;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+/* IMAGEN PRINCIPAL */
+
+.about-hero__image {
+  position: relative;
+  min-height: 610px;
+  overflow: hidden;
+}
+
+.about-hero__image img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 25px 7%;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 30, 45, 0.85)
+  );
+  color: #ffffff;
+  font-size: 0.78rem;
+}
+
+.image-caption span:first-child {
+  color: #dfb03f;
+  letter-spacing: 0.1em;
+}
+
+
+/* =================================
+   IDENTIDAD
+================================= */
+
+.identity-section {
+  padding: 115px 8%;
+  background: #f7f8f6;
+}
+
+.section-heading {
+  max-width: 780px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.7rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 25px;
+}
+
+.section-heading p {
+  color: #63717a;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+/* TARJETAS */
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.identity-card {
+  position: relative;
+  padding: 42px 35px;
+  background: #ffffff;
+  border: 1px solid #e6e9e7;
+  min-height: 270px;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.identity-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0, 48, 73, 0.09);
+}
+
+.card-number {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  color: #d7dfe1;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #dfb03f;
+  border-radius: 50%;
+  color: #dfb03f;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.identity-card h3 {
+  color: #003049;
+  font-family: Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  margin: 0 0 15px;
+}
+
+.identity-card p {
+  color: #63717a;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+
+/* =================================
+   PERSONAS Y EQUIPO
+================================= */
+
+.people-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 85px;
+  padding: 115px 9%;
+  max-width: 1550px;
+  margin: 0 auto;
+}
+
+.people-image {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+}
+
+.people-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.people-image:hover img {
+  transform: scale(1.04);
+}
+
+.people-content h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.3rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 25px;
+}
+
+.people-content > p {
+  color: #63717a;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.people-highlight {
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 35px;
+}
+
+.highlight-line {
+  width: 3px;
+  flex-shrink: 0;
+  background: #dfb03f;
+}
+
+.people-highlight p {
+  color: #003049;
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* =================================
+   CIERRE
+================================= */
+
+.about-closing {
+  padding: 100px 8%;
+  text-align: center;
+  background: #003049;
+  color: #ffffff;
+}
+
+.about-closing h2 {
+  max-width: 850px;
+  margin: 0 auto 25px;
+  font-family: Georgia, serif;
+  font-size: clamp(2.3rem, 4.5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.about-closing p {
+  color: #c4d5dc;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+
+/* =================================
+   TABLETS
+================================= */
+
+@media (max-width: 900px) {
+
+  .about-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-hero__content {
+    padding: 65px 8%;
+  }
+
+  .about-hero__image {
+    min-height: 500px;
+  }
+
+  .identity-grid {
+    gap: 15px;
+  }
+
+  .identity-card {
+    padding: 30px 22px;
+  }
+
+  .people-section {
+    gap: 40px;
+    padding: 85px 6%;
+  }
+
+  .people-image {
+    height: 400px;
+  }
+
+}
+
+
+/* =================================
+   CELULARES
+================================= */
+
+@media (max-width: 700px) {
+
+  .about-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero__content {
+    padding: 75px 7%;
+  }
+
+  .about-hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .about-intro {
+    font-size: 0.98rem;
+  }
+
+  .about-values {
+    gap: 8px;
+  }
+
+  .about-values span {
+    font-size: 0.72rem;
+    padding: 9px 10px;
+  }
+
+  .about-hero__image {
+    min-height: 350px;
+  }
+
+  .image-caption {
+    font-size: 0.68rem;
+    padding: 20px 6%;
+  }
+
+  /* IDENTIDAD */
+
+  .identity-section {
+    padding: 80px 7%;
+  }
+
+  .section-heading {
+    margin-bottom: 45px;
+  }
+
+  .section-heading h2 {
+    font-size: 2.35rem;
+  }
+
+  .section-heading p {
+    font-size: 0.95rem;
+  }
+
+  .identity-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .identity-card {
+    min-height: auto;
+    padding: 32px 28px;
+  }
+
+  /* EQUIPO */
+
+  .people-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 80px 7%;
+  }
+
+  .people-image {
+    height: 330px;
+  }
+
+  .people-content h2 {
+    font-size: 2.4rem;
+  }
+
+  /* CIERRE */
+
+  .about-closing {
+    padding: 75px 7%;
+  }
+
+  .about-closing h2 {
+    font-size: 2.35rem;
+  }
+
+  .about-closing p {
+    font-size: 0.95rem;
+  }
+
+}
+
+
+/* =================================
+   ACCESIBILIDAD
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .identity-card,
+  .people-image img {
+    transition: none;
+  }
+
+  .identity-card:hover,
+  .people-image:hover img {
+    transform: none;
+  }
+
+}
+
+
+/* =====================================
+   MEJORAS RESPONSIVE
+===================================== */
+
+@media (max-width: 700px) {
+
+  /* Presentación de la empresa */
+  .about-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .about-hero__content {
+    padding: 55px 6% 45px;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(2.2rem, 9vw, 3rem);
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  .about-intro {
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .about-values {
+    gap: 9px;
+    margin-top: 26px;
+  }
+
+  /* Fotografía de operaciones */
+  .about-hero__image {
+    min-height: 300px;
+    height: 350px;
+  }
+
+  .about-hero__image img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Tarjetas de los tres pilares */
+  .identity-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .identity-card {
+    min-height: auto;
+    padding: 28px;
+  }
+
+  /* Fotografía del equipo */
+  .people-section {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 65px 6%;
+  }
+
+  .people-image {
+    height: 300px;
+  }
+
+  .people-image img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .people-content h2 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+  }
+}
+
+/* Evitar que los elementos se salgan del ancho */
+.about-page,
+.about-hero,
+.identity-section,
+.people-section {
+  min-width: 0;
+}

@@ -1,0 +1,170 @@
+:host {
+  display: block;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 22px 5%;
+  background: #003049;
+  color: #fff;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.brand strong {
+  font-size: 1.2rem;
+  letter-spacing: 0.16em;
+}
+
+.brand span {
+  margin-top: 5px;
+  color: #DFB03F;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 2px solid #DFB03F;
+  padding-bottom: 4px;
+}
+
+nav span {
+  color: #FFFFFF;
+}
+
+@media (max-width: 700px) {
+  nav {
+    width: 100%;
+    gap: 12px 18px;
+  }
+}
+
+.brand {
+  display: block;
+  line-height: 0;
+}
+
+.brand img {
+  display: block;
+  width: clamp(220px, 18vw, 285px);
+  max-width: 100%;
+  height: auto;
+}
+
+/* CORRECCIÓN RESPONSIVE DEL NAVBAR */
+
+/* COMPUTADORA */
+@media (min-width: 851px) {
+  .site-header .menu-toggle {
+    display: none !important;
+  }
+
+  .site-header nav {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* CELULARES Y TABLETS */
+@media (max-width: 850px) {
+  .site-header {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+  }
+
+  /* Botón hamburguesa */
+  .site-header .menu-toggle {
+    display: flex !important;
+    flex: 0 0 44px;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 9px !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent !important;
+    border: 1px solid #dfb03f !important;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .site-header .menu-toggle span {
+    display: block !important;
+    width: 23px !important;
+    height: 2px !important;
+    min-height: 2px;
+    background: #dfb03f !important;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  /* Ocultar menú cuando está cerrado */
+  .site-header nav {
+    display: none !important;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    padding: 12px 0;
+  }
+
+  /* Mostrar cuando se pulsa el botón */
+  .site-header nav.menu-open {
+    display: flex !important;
+  }
+
+  .site-header nav a,
+  .site-header nav span {
+    display: block;
+    width: 100%;
+    padding: 14px 8px;
+    font-size: 0.95rem;
+  }
+}
+
+.site-header nav a.active {
+  color: #dfb03f;
+  border-bottom-color: #dfb03f;
+}
+
+/* Enlace activo */
+.site-header nav a.active {
+  color: #dfb03f;
+  border-bottom: 2px solid #dfb03f;
+}
+
+/* Evitar subrayar enlaces inactivos */
+.site-header nav a:not(.active) {
+  border-bottom: 2px solid transparent;
+}
+
+/* Enfoque accesible para teclado */
+.site-header nav a:focus-visible {
+  outline: 2px solid #dfb03f;
+  outline-offset: 5px;
+}

@@ -1,0 +1,179 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+:host {
+  display: block;
+}
+
+/* PORTADA PRINCIPAL */
+
+.hero {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  min-height: 680px;
+  background: #003049;
+  color: #ffffff;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 8%;
+}
+
+.hero-label {
+  color: #dfb03f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.hero h1 {
+  max-width: 750px;
+  margin: 20px 0 28px;
+  font-family: Georgia, serif;
+  font-size: clamp(3.5rem, 6vw, 7rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.hero h1 span {
+  display: block;
+  color: #dfb03f;
+}
+
+.hero-description {
+  max-width: 570px;
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 16px 24px;
+  background: #dfb03f;
+  color: #003049;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.3s ease,
+              transform 0.3s ease;
+}
+
+.hero-button:hover {
+  background: #f2c960;
+  transform: translateY(-3px);
+}
+
+/* ESPACIO PARA FOTOGRAFÍA */
+
+.hero-image {
+  display: grid;
+  place-items: center;
+  min-height: 400px;
+  padding: 30px;
+  background: linear-gradient(
+    135deg,
+    #003049,
+    #2c6274
+  );
+  text-align: center;
+}
+
+.hero-image p {
+  max-width: 280px;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+/* PRESENTACIÓN CORPORATIVA */
+
+.presentation {
+  padding: 110px 8%;
+  background: #f7f8f6;
+  color: #003049;
+  text-align: center;
+}
+
+.section-label {
+  margin: 0 0 24px;
+  color: #a67c20;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.presentation h2 {
+  max-width: 850px;
+  margin: 0 auto 30px;
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.presentation h2 span {
+  color: #a67c20;
+}
+
+.presentation-text {
+  max-width: 780px;
+  margin: 0 auto;
+  color: #52616b;
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+
+/* ADAPTACIÓN PARA TABLETS Y CELULARES */
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 90px 6% 70px;
+  }
+
+  .hero-image {
+    min-height: 280px;
+  }
+
+  .presentation {
+    padding: 70px 6%;
+  }
+
+  .presentation-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(2.7rem, 12vw, 4rem);
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .hero-button {
+    padding: 14px 20px;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-button {
+    transition: none;
+  }
+}
